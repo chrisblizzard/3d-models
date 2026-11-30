@@ -5,7 +5,9 @@ BaseL     = 35.6;   // length along slide direction (vertical ends)
 BaseH     = 8;     // dovetail height (channel depth)
 TopAng    = 121;   // inside top angle of trapezoid
 MountAngle= 90;    // GoPro mount rotation about Z (0 = hole along slide)
-RiserH    = 15;    // column lifting the mount above the plate top
+RiserH    = 15;    // riser lifting the mount above the plate top
+RiserNeckH= 3;     // straight section at the top of the riser (knob clearance)
+RiserInset= 2;     // riser foot inset from the plate top edges
 Embed     = 1;     // mount sunk into base
 FingerT   = 3.05;  // GoPro finger thickness
 FingerGap = 3.3;   // gap between fingers
@@ -49,5 +51,12 @@ module mount() {
 union() {
   rotate([90,0,0]) linear_extrude(BaseL, center=true)
     polygon([[-BaseW/2,0],[BaseW/2,0],[TopW/2,BaseH],[-TopW/2,BaseH]]);
+  // riser pedestal: plate top (inset) up to the mount footprint
+  hull() {
+    translate([0,0,BaseH]) linear_extrude(0.01)
+      square([TopW - 2*RiserInset, BaseL - 2*RiserInset], center=true);
+    translate([0,0,BaseH + RiserH - RiserNeckH - 0.01]) linear_extrude(0.01)
+      square([FingerW + 2*NutBossT, 2*FingerR], center=true);
+  }
   rotate([0,0,MountAngle]) mount();
 }

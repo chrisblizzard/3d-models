@@ -13,7 +13,11 @@ MountAngle 90 deg = hole axis across the slide; 0 deg = along the slide.
   BaseW / BaseL / BaseH   dovetail bottom width, slide length, height
   TopAng                  inside top angle of the dovetail trapezoid
   Finger* / PivotH / HoleD   GoPro 3-prong geometry
-  RiserH                  solid column under the mount, same footprint as the fingers
+  RiserH / RiserNeckH / RiserInset
+                          riser under the mount: a tapered pedestal from the plate top
+                          (inset by RiserInset) up to the mount footprint, then a
+                          straight neck of RiserNeckH with the fingers' footprint.
+                          The pedestal top is laid out for MountAngle 90 deg.
   BossR / BossDrop / NutBossT  smaller boss on the nut side
   NutF2F / NutDepth       hex pocket for the GoPro thumbscrew nut
 """
@@ -27,7 +31,9 @@ PARAMS = [
     ('BaseH',     '8 mm',    'mm',  'Dovetail height (channel depth)'),
     ('TopAng',    '121 deg', 'deg', 'Inside top angle of trapezoid'),
     ('MountAngle','90 deg',  'deg', 'GoPro mount rotation about Z (0 = hole along slide)'),
-    ('RiserH',    '15 mm',   'mm',  'Column lifting the GoPro mount above the plate top'),
+    ('RiserH',    '15 mm',   'mm',  'Height of the riser lifting the GoPro mount above the plate top'),
+    ('RiserNeckH','3 mm',    'mm',  'Straight section at the top of the riser, for thumbscrew knob clearance'),
+    ('RiserInset','2 mm',    'mm',  'Inset of the riser foot from the plate top edges'),
     ('Embed',     '1 mm',    'mm',  'How far the mount is sunk into the base'),
     ('FingerT',   '3.05 mm', 'mm',  'GoPro finger thickness'),
     ('FingerGap', '3.3 mm',  'mm',  'Gap between fingers'),
@@ -168,6 +174,29 @@ def run(context):
         ei.setSymmetricExtent(VI('BaseL'), True)
         f = ext.add(ei); f.name = 'Dovetail Base'
         base = f.bodies.item(0); base.name = 'QR Plate'
+
+        # ---------- 2. Riser pedestal: loft from the plate top to the mount footprint.
+        # The top rectangle is symmetric about the mount so it fits either nut-boss side.
+        footPl = offset_plane(comp, comp.xYConstructionPlane, 'BaseH', 'Riser Foot Plane')
+        sk = comp.sketches.add(footPl); sk.name = 'Riser Foot'
+        fx, fy = TopW / 2 - g('RiserInset'), BaseL / 2 - g('RiserInset')
+        rect(sk, P(-fx, -fy, BaseH), P(fx, fy, BaseH),
+             ('TopW/2 - RiserInset', 'BaseL/2 - RiserInset', 'TopW/2 - RiserInset', 'BaseL/2 - RiserInset'))
+        foot = sk.profiles.item(0)
+        zt = BaseH + RiserH - g('RiserNeckH')
+        topPl = offset_plane(comp, comp.xYConstructionPlane, 'BaseH + RiserH - RiserNeckH', 'Riser Top Plane')
+        sk = comp.sketches.add(topPl); sk.name = 'Riser Top'
+        tx, ty = FingerW / 2 + g('NutBossT'), FingerR
+        rect(sk, P(-tx, -ty, zt), P(tx, ty, zt),
+             ('FingerW/2 + NutBossT', 'FingerR', 'FingerW/2 + NutBossT', 'FingerR'))
+        li = comp.features.loftFeatures.createInput(Join)
+        li.loftSections.add(foot)
+        li.loftSections.add(sk.profiles.item(0))
+        try:
+            li.participantBodies = [base]
+        except Exception:
+            pass
+        comp.features.loftFeatures.add(li).name = 'Riser Pedestal'
 
         # ---------- 3. GoPro finger block (3 fingers, hole axis = Y)
         sk = comp.sketches.add(comp.xZConstructionPlane); sk.name = 'GoPro Finger Profile'

@@ -26,7 +26,8 @@ All in mm. These values fit the author's 2001UT head after test prints.
 | `BaseL` | 35.6 | Length between the vertical ends (slide direction) |
 | `BaseH` | 8 | Dovetail height (channel depth) |
 | `TopAng` | 121° | Inside top angle of the dovetail trapezoid; top face ≈ 27.2 wide |
-| `RiserH` | 15 | Solid column lifting the GoPro mount above the plate, so the thumbscrew knob clears it |
+| `RiserH` | 15 | Height of the riser lifting the GoPro mount above the plate, so the thumbscrew knob clears it |
+| `RiserInset` / `RiserNeckH` | 2 / 3 | The riser is a pedestal tapering from the plate top (inset 2 from its edges) up to the mount's footprint, then a 3-high straight neck under the fingers |
 | `MountAngle` | 90° | GoPro pivot axis across the slide, so the camera points along the handle |
 | `FingerT` / `FingerGap` | 3.05 / 3.3 | GoPro finger thickness and gap |
 | `FingerR` / `PivotH` / `HoleD` | 7.5 / 8.9 / 5.1 | Finger radius, hole height above the top of the riser, hole diameter |
