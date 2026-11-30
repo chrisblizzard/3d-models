@@ -13,6 +13,7 @@ MountAngle 90 deg = hole axis across the slide; 0 deg = along the slide.
   BaseW / BaseL / BaseH   dovetail bottom width, slide length, height
   TopAng                  inside top angle of the dovetail trapezoid
   Finger* / PivotH / HoleD   GoPro 3-prong geometry
+  RiserH                  solid column under the mount, same footprint as the fingers
   BossR / BossDrop / NutBossT  smaller boss on the nut side
   NutF2F / NutDepth       hex pocket for the GoPro thumbscrew nut
 """
@@ -26,6 +27,7 @@ PARAMS = [
     ('BaseH',     '8 mm',    'mm',  'Dovetail height (channel depth)'),
     ('TopAng',    '121 deg', 'deg', 'Inside top angle of trapezoid'),
     ('MountAngle','90 deg',  'deg', 'GoPro mount rotation about Z (0 = hole along slide)'),
+    ('RiserH',    '15 mm',   'mm',  'Column lifting the GoPro mount above the plate top'),
     ('Embed',     '1 mm',    'mm',  'How far the mount is sunk into the base'),
     ('FingerT',   '3.05 mm', 'mm',  'GoPro finger thickness'),
     ('FingerGap', '3.3 mm',  'mm',  'Gap between fingers'),
@@ -135,8 +137,8 @@ def run(context):
         PivotH, GapFloor, FingerW = g('PivotH'), g('GapFloor'), g('FingerW')
         BossR, BossDrop = g('BossR'), g('BossDrop')
         NutF2F = g('NutF2F')
-        Embed = g('Embed')
-        zc = BaseH + PivotH
+        Embed, RiserH = g('Embed'), g('RiserH')
+        zc = BaseH + RiserH + PivotH
         ext = comp.features.extrudeFeatures
         NewBody = adsk.fusion.FeatureOperations.NewBodyFeatureOperation
         Join = adsk.fusion.FeatureOperations.JoinFeatureOperation
@@ -169,7 +171,7 @@ def run(context):
 
         # ---------- 3. GoPro finger block (3 fingers, hole axis = Y)
         sk = comp.sketches.add(comp.xZConstructionPlane); sk.name = 'GoPro Finger Profile'
-        fingerArc = u_profile(sk, FingerR, BaseH - Embed, zc, 'FingerR', 'BaseH - Embed', 'BaseH + PivotH')
+        fingerArc = u_profile(sk, FingerR, BaseH - Embed, zc, 'FingerR', 'BaseH - Embed', 'BaseH + RiserH + PivotH')
         ei = ext.createInput(sk.profiles.item(0), NewBody)
         ei.setSymmetricExtent(VI('FingerW'), True)
         f = ext.add(ei); f.name = 'GoPro Finger Block'
@@ -181,9 +183,9 @@ def run(context):
             return f.bodies.item(0) if f.bodies.count else mount
 
         # ---------- 4. Finger gaps
-        gapPl = offset_plane(comp, comp.xYConstructionPlane, 'BaseH + GapFloor', 'Gap Floor Plane')
+        gapPl = offset_plane(comp, comp.xYConstructionPlane, 'BaseH + RiserH + GapFloor', 'Gap Floor Plane')
         sk = comp.sketches.add(gapPl); sk.name = 'Finger Gaps'
-        zg = BaseH + GapFloor
+        zg = BaseH + RiserH + GapFloor
         x = FingerR + 1
         for s in (1, -1):
             rect(sk, P(-x, s * FingerT / 2, zg), P(x, s * (FingerT / 2 + FingerGap), zg),
@@ -197,7 +199,7 @@ def run(context):
         # ---------- 5. Nut boss on one outer finger
         bossPl = offset_plane(comp, comp.xZConstructionPlane, 'FingerW/2', 'Finger Outer Face Plane')
         sk = comp.sketches.add(bossPl); sk.name = 'Nut Boss Profile'
-        u_profile(sk, BossR, BaseH - Embed, zc - BossDrop, 'BossR', 'BaseH - Embed', 'BaseH + PivotH - BossDrop')
+        u_profile(sk, BossR, BaseH - Embed, zc - BossDrop, 'BossR', 'BaseH - Embed', 'BaseH + RiserH + PivotH - BossDrop')
         ei = ext.createInput(sk.profiles.item(0), Join)
         ei.setOneSideExtent(Dist.create(VI('NutBossT')), POS)
         mount = on_mount(ei, 'Nut Boss')
