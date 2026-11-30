@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {"": "Parametric Sunpak 35mm tapered QR plate with GoPro 3-prong mount"},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}
