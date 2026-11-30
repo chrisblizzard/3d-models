@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {"": "Parametric GoPro 3-prong mount on a square base"},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}
