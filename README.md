@@ -17,6 +17,7 @@ Reusable parts for building into other designs live in [`common/`](common/).
 | Folder | What it is |
 |---|---|
 | [`common/gopro-mount/`](common/gopro-mount/) | GoPro 3-prong mount (female side, with hex nut pocket) as an OpenSCAD module, a CadQuery function and a Fusion script, plus a standalone version on a 25 × 25 × 5 mm base |
+| [`common/sunpak-2001ut-plate/`](common/sunpak-2001ut-plate/) | Bare Sunpak 2001UT quick-release plate (the dovetail that fits the head), to build other parts on |
 
 ## Conventions
 
@@ -25,3 +26,6 @@ Reusable parts for building into other designs live in [`common/`](common/).
   CadQuery and Fusion.
 - The STL and STEP in a folder are generated from its sources; change a source, then
   regenerate them.
+- Every model folder has a `preview.png`, shown at the top of its README. Regenerate it
+  after changing the STL with `python3 tools/render_preview.py <folder>/<model>.stl`
+  (needs `trimesh` and `matplotlib`).
