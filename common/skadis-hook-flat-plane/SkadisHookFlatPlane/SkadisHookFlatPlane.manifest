@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {"": "Parametric IKEA SKADIS hooks on a flat plane"},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

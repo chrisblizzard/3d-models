@@ -18,6 +18,7 @@ Reusable parts for building into other designs live in [`common/`](common/).
 |---|---|
 | [`common/gopro-mount/`](common/gopro-mount/) | GoPro 3-prong mount (female side, with hex nut pocket) as an OpenSCAD module, a CadQuery function and a Fusion script, plus a standalone version on a 25 × 25 × 5 mm base |
 | [`common/sunpak-2001ut-plate/`](common/sunpak-2001ut-plate/) | Bare Sunpak 2001UT quick-release plate (the dovetail that fits the head), to build other parts on |
+| [`common/skadis-hook-flat-plane/`](common/skadis-hook-flat-plane/) | Filleted IKEA SKÅDIS pegboard hooks for the flat back of a part, with the board's slot grid as a helper |
 
 ## Conventions
 
