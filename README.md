@@ -19,8 +19,12 @@ Reusable parts for building into other designs live in [`common/`](common/).
 | [`common/gopro-mount/`](common/gopro-mount/) | GoPro 3-prong mount (female side, with hex nut pocket) as an OpenSCAD module, a CadQuery function and a Fusion script, plus a standalone version on a 25 × 25 × 5 mm base |
 | [`common/sunpak-2001ut-plate/`](common/sunpak-2001ut-plate/) | Bare Sunpak 2001UT quick-release plate (the dovetail that fits the head), to build other parts on |
 | [`common/skadis-hook-flat-plane/`](common/skadis-hook-flat-plane/) | Filleted IKEA SKÅDIS pegboard hooks for the flat back of a part, with the board's slot grid as a helper |
+| [`common/skadis-hook-ng-step/`](common/skadis-hook-ng-step/) | GP's Skadis Hook NG (CC BY 4.0, by GP on Printables): a printed two-slot SKÅDIS clip whose spine slides into channels in a part, with a channel-cutting helper and an example receiver |
 
 ## Conventions
+
+- Models by other people keep their license and credit in their folder's README; check
+  it before reusing or sharing them.
 
 - Dimensions are in millimetres, with Z up and the print bed on the XY plane.
 - Each source keeps its parameters at the top, under the same names across OpenSCAD,
