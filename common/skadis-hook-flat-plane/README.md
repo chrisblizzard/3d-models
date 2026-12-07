@@ -39,15 +39,16 @@ All in mm. The hook comes from a known-good design; the fillets are the strength
 | `TabEdgeR` | 1 | Rounding on the tab's back edges, to ease it into the slot |
 | `PitchX` / `PitchZ` | 40 / 20 | Slot pitch across a row, and row pitch; alternate rows shift `PitchX/2` |
 
-The stem and tab share their top edge, and the tab hangs below the stem in model Z.
-On the board the tab has to point up, because the part's weight levers the tab against
-the back of the board. So a part modeled with these hooks hangs with its model Z
-pointing down: model it in the orientation you print it, and turn it over to hang it.
+The stem and tab share their top edge, and the tab hangs down behind the board, as on
+IKEA's own fittings and GP's hook. Z is up as mounted. To hang a part, push the hooks
+through the slots near their tops and let the part drop: each stem settles on the bottom
+of its slot, and the part's weight levers its top away from the board, which the tabs
+catch on the board's back face.
 
 ## Coordinates
 
-The flat back face is the XZ plane at y = 0 and the hooks stick out toward −Y. A hook's
-position `(x, z)` is the center of its stem across X and the top of its stem in Z.
+The flat back face is the XZ plane at y = 0, Z is up as mounted, and the hooks stick out
+toward −Y. A hook's position `(x, z)` is the center of its stem across X and the top of its stem in Z.
 Space hooks on the board's grid with `skadis_grid(cols, rows, x0, z0)`: row `r` is at
 `z0 + r × 20` and every other row is shifted 20 across.
 

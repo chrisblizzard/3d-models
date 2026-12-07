@@ -4,9 +4,8 @@
 // Rendering this file directly builds a test plate with three hooks.
 //
 // Frame: the flat back face is the XZ plane at y = 0 and the hooks stick out toward
-// -Y (into the board). Each hook is a stem through the slot and a tab behind the
-// board; the tab hangs below the stem in model Z, so a part modeled this way hangs on
-// the board with its model Z pointing down. A hook's position [x, z] is the center of
+// -Y (into the board), and Z is up as mounted. Each hook is a stem through the slot
+// and a tab that hangs down behind the board. A hook's position [x, z] is the center of
 // its stem across X and the top of its stem in Z.
 
 HookW       = 4.7;   // hook width across the slot (slot is 5)

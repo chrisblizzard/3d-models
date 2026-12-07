@@ -6,10 +6,10 @@ Creates a NEW design: a test plate with three hooks (two PitchX apart along the 
 one centered between them PitchZ lower), with User Parameters (Modify > Change
 Parameters), named sketches and a feature timeline.
 
-Frame: the plate's back face is the XZ plane. The hooks stick out on one side of it and
-the plate is on the other. Each tab hangs below its stem in model Z, so a part modeled
-this way hangs on the board with its model Z pointing down. A hook's position
-(HookXn, HookZn) is the center of its stem across X and the top of its stem in Z.
+Frame: the plate's back face is the XZ plane, and Z is up as mounted. The hooks stick
+out on one side of it and the plate is on the other. Each tab hangs down behind the
+board from its stem. A hook's position (HookXn, HookZn) is the center of its stem
+across X and the top of its stem in Z.
 
 To reuse: copy the hook features onto your own flat face, or build your part on the
 plate's front face.

@@ -9,6 +9,7 @@ script, OpenSCAD, CadQuery).
 | Folder | What it is |
 |---|---|
 | [`sunpak-2001ut-gopro-plate/`](sunpak-2001ut-gopro-plate/) | Quick-release plate for the Sunpak 2001UT tripod head with a GoPro 3-prong mount |
+| [`theragun-skadis-hanger/`](theragun-skadis-hanger/) | IKEA SKÅDIS hanger that holds a Theragun by the inside corner of its handle, with a finned 45° rib, on three flat-plane pegs |
 
 ## Common components
 
