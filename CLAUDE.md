@@ -14,8 +14,11 @@ top-level `README.md` and `common/README.md` list them.
   STEP and any 3MF are generated from them; regenerate after changing a source.
 - **Previews:** every model folder has a `preview.png` at the top of its README, from
   `python3 tools/render_preview.py <folder>/<model>.stl`.
-- **Third-party models:** the folder's README credits the title, author (linked),
-  source, license (linked) and every change or addition. Check the license first.
+- **License:** the repository is CC BY 4.0 (`LICENSE`, the plain legal code, so
+  GitHub detects it). A third-party model's folder README credits the title, author
+  (linked), source, license (linked) and every change or addition, and the README's
+  License section names it. Import only models whose license allows redistribution
+  and is compatible with CC BY.
 - **Indexes:** add each new model to `README.md`, and each component to
   `common/README.md` too.
 

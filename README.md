@@ -35,3 +35,13 @@ Reusable parts for building into other designs live in [`common/`](common/).
 - Every model folder has a `preview.png`, shown at the top of its README. Regenerate it
   after changing the STL with `python3 tools/render_preview.py <folder>/<model>.stl`
   (needs `trimesh` and `matplotlib`).
+
+## License
+
+Copyright © 2026 Christopher Blizzard. Licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE): you may share
+and adapt these models, including commercially, as long as you give credit, link the
+license, and say what you changed.
+
+[`common/skadis-hook-ng-step/`](common/skadis-hook-ng-step/) is based on GP's Skadis
+Hook NG, also CC BY 4.0; credit GP for it as its README describes.
